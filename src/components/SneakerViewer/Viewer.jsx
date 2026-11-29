@@ -5,7 +5,7 @@ import SneakerModel from './SneakerModel.jsx';
 
 const Viewer = forwardRef(function Viewer({ product }, ref) {
   const controlsRef = useRef();
-  const [autoRotate, setAutoRotate] = useState(false);
+  const [autoRotate, setAutoRotate] = useState(true);
   const dragStart = useRef(null);
 
   // Click the sneaker (no drag) to toggle a gentle auto-spin on/off;

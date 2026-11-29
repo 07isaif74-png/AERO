@@ -33,12 +33,16 @@ export default function Cabinet({ onSelect, selectedId }) {
         />
         <directionalLight position={[-4, 2, -3]} intensity={0.3} />
 
-        {/* No solid backdrop panel — just a floating grey shelf board,
+        {/* No solid backdrop panel — just floating shelf boards, one per row,
             set well clear in Z of any sneaker's 360° rotation swing. */}
         <group>
           <mesh position={[0, -0.12, -0.6]} receiveShadow>
             <boxGeometry args={[4.3, 0.04, 1.6]} />
-            <meshStandardMaterial color="#9a9a9a" roughness={0.4} metalness={0.5} />
+            <meshStandardMaterial color="#121212" roughness={0.4} metalness={0.5} />
+          </mesh>
+          <mesh position={[0, -1.85, -0.6]} receiveShadow>
+            <boxGeometry args={[4.3, 0.04, 1.6]} />
+            <meshStandardMaterial color="#121212" roughness={0.4} metalness={0.5} />
           </mesh>
         </group>
 
