@@ -75,7 +75,11 @@ export default function SneakerModel({
 }
 
 // Preload all 4 supplied models up front for instant cabinet + viewer swaps.
-useGLTF.preload('/models/Nike_Air_Jordan_1_Mid_Mystic_Navy_Mint_Foam_white.glb');
-useGLTF.preload('/models/Air_Jordan_1_High_Lost.glb');
-useGLTF.preload('/models/Jordan_sneaker.glb');
-useGLTF.preload('/models/Air_Jordans.glb');
+// Paths are built from BASE_URL so they resolve correctly whether the app
+// is served at "/" (default) or under a sub-path like "/AERO/" (see
+// vite.config.js `base`), both in dev and in a production build.
+const MODELS_BASE = `${import.meta.env.BASE_URL}models/`;
+useGLTF.preload(`${MODELS_BASE}Nike_Air_Jordan_1_Mid_Mystic_Navy_Mint_Foam_white.glb`);
+useGLTF.preload(`${MODELS_BASE}Air_Jordan_1_High_Lost.glb`);
+useGLTF.preload(`${MODELS_BASE}Jordan_sneaker.glb`);
+useGLTF.preload(`${MODELS_BASE}Air_Jordans.glb`);
